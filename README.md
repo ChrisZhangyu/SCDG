@@ -12,41 +12,44 @@
 <p align="center">
   <strong>AAAI 2027</strong> &nbsp;·&nbsp;
   <a href="https://arxiv.org/abs/2608.03859">arXiv</a> &nbsp;·&nbsp;
-  <a href="https://arxiv.org/pdf/2608.03859">论文 PDF</a> &nbsp;·&nbsp;
-  <a href="#datasets">数据集</a> &nbsp;·&nbsp;
-  <a href="#citation">引用</a>
+  <a href="https://arxiv.org/pdf/2608.03859">Paper (PDF)</a> &nbsp;·&nbsp;
+  <a href="#datasets">Datasets</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
 </p>
 
-## 方法简介
+<p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-一篇文章经过大幅改写后，如何判断它是否仍然借用了某个来源的内容？
+> **Code availability**  
+> The implementation and instructions for reproducing the experiments will be released in this repository.
 
-SCDG 使用同一个冻结的语言模型，对同一段目标文本打两次分。第一次只给出目标文本的前文，第二次再提供候选来源。两次预测所需的描述长度之差，衡量了这个来源为预测目标文本提供了多少额外信息。
+## Overview
 
-论文将这一信号用于以下两项任务。
+**Source-Conditioned Description-Length Gain (SCDG)** measures how much a candidate source $S$ helps a language model predict a target document $P$. We use the same frozen model to score identical target tokens twice, first with only the preceding target tokens as context and then with the source as additional context.
 
-- **生成式抄袭检测**　给定待检测文档和候选来源，判断两者之间是否存在内容复用。
-- **候选来源重排**　在检索系统返回的候选文档中，优先排列更可能被复用的来源。
+$$
+D_\theta(P \leftarrow S) = L_\theta^0(P) - L_\theta^S(P) = \log \frac{p_\theta(P \mid S)}{p_\theta(P)}
+$$
 
-> **代码发布进度**　实验代码与复现说明将在此仓库发布。
+A positive gain means the model assigns a higher probability to the target when the source is available. We average the gains over either all target tokens or the tokens with the largest gains. The latter helps identify reuse concentrated in short passages.
 
-<a name="datasets"></a>
+- For **pairwise detection**, we compare the aggregate gain with a calibrated threshold to flag potential source reuse.
+- For **candidate source reranking**, we combine the gain with the initial retrieval score to reorder a fixed set of candidates.
 
-## 数据集
+## Datasets
 
-| 数据集 | 论文中的用途 | 获取方式 |
+| Dataset | Role in the paper | Access |
 | --- | --- | --- |
-| PAN 2025 | 文档对级别的内容复用检测 | [Zenodo](https://zenodo.org/records/14969012) |
-| PAN 2026 | 多来源检索与候选来源重排 | [Zenodo](https://zenodo.org/records/20590774) |
-| Multi-News | 评估报道相同事件时的误报风险 | [项目主页](https://github.com/Alex-Fabbri/Multi-News) |
+| PAN 2025 | Pairwise detection of source reuse | [Zenodo](https://zenodo.org/records/14969012) |
+| PAN 2026 | Multi-source retrieval and candidate reranking | [Zenodo](https://zenodo.org/records/20590774) |
+| Multi-News | Testing sensitivity to topical overlap using articles about the same event | [Project page](https://github.com/Alex-Fabbri/Multi-News) |
 
-本仓库仅提供原始数据集入口。请按各数据集的访问要求和使用条款获取数据。
+Please obtain the datasets from their original providers and follow their access requirements and terms of use.
 
-<a name="citation"></a>
+## Citation
 
-## 引用
-
-如需引用论文，可使用以下 arXiv 版本的 BibTeX 记录。
+To cite the [arXiv preprint](https://arxiv.org/abs/2608.03859), use the following BibTeX entry.
 
 ```bibtex
 @misc{guo2026scdg,
