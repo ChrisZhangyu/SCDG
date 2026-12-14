@@ -6,7 +6,8 @@
 </p>
 
 <p align="center">
-  Peijia Guo · Wenxuan Xie · ZiGuang Li · Ming Li
+  Peijia Guo<sup>*</sup> · Wenxuan Xie<sup>*</sup> · ZiGuang Li<sup>*</sup> · Ming Li<br>
+  <sup>*</sup> Equal contribution
 </p>
 
 <p align="center">
